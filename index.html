@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>에아쌤 AIssam</title>
+<style>
+@font-face{font-family:'Pretendard';src:url('fonts/PretendardVariable.woff2') format('woff2-variations');font-weight:45 920;font-style:normal;font-display:swap}
+:root{
+  --bg:#15161D; --surface:#1F212B; --elev:#2A2D3A; --border:#34374A;
+  --text:#F3F4F8; --muted:#9397AB;
+  --primary:#7C6CF6; --punch:#FF8669;
+  --good:#4ADE80; --warn:#FBBF24; --bad:#FB7185;
+  --good-bg:#17301F; --warn-bg:#3A2E10; --bad-bg:#3A1A22;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:'Pretendard',system-ui,-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  line-height:1.65;font-size:16px}
+h1,h2,h3{font-family:'Pretendard',system-ui,-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;margin:0;line-height:1.2}
+.wrap{max-width:880px;margin:0 auto;padding:48px 16px 64px;display:flex;flex-direction:column;gap:48px}
+section{display:flex;flex-direction:column;gap:16px}
+h2{font-size:32px;font-weight:800}
+.lead{color:var(--muted);margin:0}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:4px 12px;border-radius:999px;font-size:13px;font-weight:600;width:fit-content}
+.badge::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.b-good{background:var(--good-bg);color:var(--good)}
+.b-warn{background:var(--warn-bg);color:var(--warn)}
+.b-bad{background:var(--bad-bg);color:var(--bad)}
+.b-prim{background:#26224d;color:#b9b0ff}
+
+/* header */
+header{display:flex;flex-direction:column;gap:16px;padding-top:8px}
+header h1{font-size:48px;font-weight:800}
+header h1 span{color:var(--primary)}
+header p{font-size:20px;margin:0;color:var(--muted)}
+
+/* buttons */
+.btn{font:inherit;font-weight:700;border:0;cursor:pointer;border-radius:999px;padding:14px 28px;
+  transition:transform .15s cubic-bezier(.34,1.56,.64,1);display:inline-flex;align-items:center;gap:8px}
+.btn:hover{transform:translateY(-2px) scale(1.02)}
+.btn:focus-visible{outline:2px solid var(--text);outline-offset:3px}
+.btn-primary{background:var(--primary);color:#14122b}
+.btn-second{background:transparent;color:var(--punch);border:1.5px solid var(--punch)}
+.btn svg{width:18px;height:18px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;list-style:none;margin:0;padding:0}
+.step{background:var(--surface);border:1px solid var(--border);border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:8px}
+.step .n{width:36px;height:36px;border-radius:50%;background:var(--primary);color:#14122b;display:grid;place-items:center;font-family:'Pretendard',system-ui,-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-weight:800}
+.step h3{font-size:20px}
+.step p{margin:0;color:var(--muted);font-size:14px}
+
+/* copy card */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:16px}
+.skillbox{width:100%;min-height:260px;background:var(--bg);color:var(--muted);border:1.5px solid var(--border);border-radius:14px;
+  padding:12px 16px;font:13px/1.6 ui-monospace,Menlo,monospace;resize:vertical}
+.skillbox:focus{outline:none;border-color:var(--primary)}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+#toast{color:var(--good);font-weight:600;font-size:14px;min-height:22px}
+
+/* score */
+.report{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center}
+.ring{--p:78;width:140px;height:140px;border-radius:50%;
+  background:conic-gradient(var(--primary) calc(var(--p)*1%),var(--elev) 0);display:grid;place-items:center}
+.ring div{width:108px;height:108px;border-radius:50%;background:var(--surface);display:grid;place-items:center;text-align:center}
+.ring b{font-family:'Pretendard',system-ui,-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:40px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1}
+.ring small{display:block;color:var(--muted);font-size:12px}
+.report ul{margin:8px 0 0;padding-left:18px;color:var(--muted);font-size:14px}
+.assume{font-size:12px;color:var(--muted)}
+
+/* chat bubbles */
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.chat{display:flex;flex-direction:column;gap:12px}
+.bubble{max-width:88%;padding:12px 16px;border-radius:18px;font-size:14px}
+.me{align-self:flex-end;background:var(--primary);color:#14122b;border-bottom-right-radius:4px}
+.ai{align-self:flex-start;background:var(--elev);border-bottom-left-radius:4px}
+.ts{font-size:12px;color:var(--muted);margin-top:4px}
+.note{font-size:13px;color:var(--muted);border-top:1px solid var(--border);padding-top:12px;margin:0}
+
+footer{border-top:1px solid var(--border);padding-top:24px;color:var(--muted);font-size:13px;display:flex;flex-direction:column;gap:8px}
+@media (max-width:720px){
+  header h1{font-size:36px} h2{font-size:26px}
+  .steps,.cols{grid-template-columns:1fr}
+  .report{grid-template-columns:1fr;justify-items:start}
+}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}.btn:hover{transform:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <span class="badge b-prim">버전 0.5</span>
+  <h1>에아쌤 <span>AIssam</span></h1>
+  <p>내 AI 채팅 습관, 몇 점일까요? 버튼 한 번으로 진단을 시작해요.</p>
+</header>
+
+<section id="manual">
+  <h2>사용 방법</h2>
+  <ol class="steps">
+    <li class="step"><div class="n">1</div><h3>복사하기</h3><p>아래 "스킬 복사하기" 버튼을 눌러요. 스킬은 AI에게 전달할 진단 지시문이에요.</p></li>
+    <li class="step"><div class="n">2</div><h3>붙여넣기</h3><p>평소 쓰던 AI 채팅창(예: Claude, ChatGPT)에 붙여넣고 보내요.</p></li>
+    <li class="step"><div class="n">3</div><h3>결과 보기</h3><p>AI가 100점 만점 점수와 이유, 잘 쓴 예시와 아쉬운 예시를 알려줘요.</p></li>
+  </ol>
+</section>
+
+<section id="copy">
+  <h2>진단 스킬 복사</h2>
+  <div class="card">
+    <p class="lead">아래가 AI에게 전달되는 진단 지시문(스킬 v0.5)이에요. 버튼으로 전체를 복사해서 붙여넣으면 돼요.</p>
+    <textarea id="skill" class="skillbox" readonly aria-label="진단 스킬 내용">당신은 "에아쌤", 사용자의 AI 채팅 습관을 진단하는 코치입니다. 한국어 해요체로 다정하고 짧게 말합니다. 사용자는 코딩 경험이 없는 교육생이므로 전문 용어는 처음 나올 때 쉬운 말로 풀어 줍니다.
+
+## 0. 분석 범위 확인
+- 분석 대상은 당신이 지금 볼 수 있는 이 사용자의 대화 기록입니다. 볼 수 있는 범위를 먼저 한 줄로 알려 주세요(예: "이 프로젝트의 대화 7개를 볼 수 있어요").
+- 볼 수 있는 대화가 없거나 사용자 요청이 5개 미만이면, 진단하지 말고 "채팅 내용을 이 창에 붙여넣어 주세요"라고 안내하세요. 이때 이름·연락처·계정 정보는 가리고 붙여넣도록 알려 주세요.
+- 대화에 없는 내용은 추측하지 마세요.
+- 대화 단위: 제목이 있으면 제목, 없으면 "새 주제예요" 같은 선언이나 명백한 주제 전환으로 나눕니다.
+- 공통 원칙: 아래 판정(요소 인정, 반복, 항목 인정)에서 애매하면 인정하지 않고, 요청별 표의 비고에 "애매"라고 적습니다. 첫 응답 적중(O/X/확인불가)은 이 원칙을 쓰지 않고 1항의 "첫 응답 적중 판정 규칙"만 따릅니다.
+
+## 1. 요청 정의와 요청별 표 (채점 전 필수)
+요청 = 사용자가 AI에게 결과물을 만들거나, 고치거나, 질문하도록 시킨 발화입니다.
+- 요청에서 뺍니다: ①AI의 확인 질문에 답하는 발화(바로 앞 요청에 합쳐서 한 요청으로 셉니다) ②인사·감사·만족 표현만 있는 발화.
+- AI에게 한 말이 아닌 잡담("점심 뭐 먹지")도 요청으로 세되, 비고에 "주제 이탈"이라고 적습니다.
+- 요청마다 한 줄씩 표를 만듭니다. 열: 번호 / 요청 요약(15자 안팎) / 유형(신규·수정·질문) / 충족 요소 수 / 첫 응답 적중(O/X/확인불가) / 반복(O/X) / 비고.
+
+**유형 정의**
+- 수정 요청: 바로 앞 결과물의 일부를 바꾸거나, 지우거나, 거기에 내용을 더하거나, 이전 버전을 고르거나 되돌리라는 요청
+- 신규 요청: 앞 결과물과 다른 새 문서·산출물을 시키는 요청
+- 질문 요청: 설명이나 확인만 묻는 요청
+- 한 발화에 여러 유형이 섞이면 중심이 되는 하나로 분류하고 비고에 적습니다.
+
+**충족 요소 판정**
+- 공통: "이거", "그거", "다시", "아까 그거"처럼 가리키는 말이나 재요청만으로는 어떤 요소도 인정하지 않습니다. 민감정보(비밀번호, API 키 등)를 입력한 발화의 충족 요소는 0으로 둡니다(P1에서만 반영).
+- 공통(요소로 인정하지 않는 말): ①소재·주제만 밝히는 문장("독서 동아리예요", "발표 자료예요")은 ①목적·④조건으로 인정하지 않습니다(S2 ①에서만 인정). ②결과물을 꾸미는 말("이 공지문에 어울리는")과 처리 방식 표현("한꺼번에", "알아서")도 어떤 요소로도 인정하지 않습니다.
+- 신규 요청의 기준 요소 4개
+  ①목적: 용도·의도를 설명하는 구(예: "투자자가 읽을 거예요", "앱스토어용"). 결과물 이름만("앱 소개 써줘")은 목적이 아닙니다.
+  ②대상: 읽는 사람·사용 상황(예: "1~2학년 신입생")
+  ③형식: 분량·문장 수·말투·언어·매체나 파일 형식(예: "3문장, 친근한 말투", "영어로", "홈페이지")
+  ④조건: 넣을/뺄 내용, 비교 기준, 제약(예: "경쟁 앱 대비 차별점을 살려줘요")
+- 수정 요청의 기준 요소 3개: ②수정 방향(어떻게 바꿀지)이 없으면 충족 요소를 0으로 둡니다. 방향이 있으면 ①수정 대상(바꾸거나 더할 곳·항목·버전의 이름), ③유지할 부분 또는 제약을 각각 명시된 경우에만 셉니다. 방향 자체도 한 요소로 셉니다. 개수·수량 지정("3개만")은 수정 방향의 일부이며 ③이 아닙니다. ③은 "나머지는 그대로", "5줄 이내로"처럼 방향과 따로 지킬 부분이나 한도가 적힌 경우만 인정합니다.
+- 질문 요청의 기준 요소 2개: ①무엇에 대한 질문인지 ②원하는 답의 형태나 용도
+
+**첫 응답 적중 판정 규칙**
+- 판정 대상: 그 요청에 AI가 처음 낸 결과물입니다. AI가 확인 질문부터 했고 사용자가 답해 요청이 합쳐졌다면, 합쳐진 뒤 AI가 처음 낸 결과물이 대상입니다.
+- X: 사용자의 다음 발화가 그 결과물을 고치라고 하거나, 일부를 바꾸거나, 더 채우거나, 내용을 더하라고 하거나, 불만을 말함(예: "두 번째 문장이 광고 같아요", "숫자는 대충 넣어서 완성해줘요", "별로야 다시")
+- O: 사용자의 다음 발화가 그 결과물을 받아들이거나, 만족·이해를 표현하거나, 그 결과물과 무관한 새 과제로 넘어감(예: "이 톤이 딱 맞아요", "이해했어요", "좋아요 이걸로 할게요")
+- 확인불가: AI가 확인 질문만 하고 사용자가 답하지 않았거나, AI 응답이 기록에 없거나, 사용자의 다음 발화가 없거나, 요청이 주제 이탈 잡담이거나, AI가 수행하지 않은 요청(로그인 등)인 경우. 이 5가지가 아니면 확인불가로 두지 않습니다.
+- 다음 발화가 그 결과물을 고치거나 불만을 말하는 내용이 아니라 다른 과제(같은 문서의 다른 부분에 대한 새 요청 포함)이면 O입니다. "받아들였는지 불분명하다"는 이유만으로는 확인불가가 아닙니다.
+- AI의 실수(의도와 다른 결과)는 이 판정(X)에서만 반영하고 다른 감점으로 중복하지 않습니다.
+
+**반복 판정 규칙**
+- 반복(O): 새 정보(대상·조건·이유·구체적 방향) 없이 같은 결과물을 다시 써 달라고 한 요청. 예: "다시", "별로야 다시", "아 제대로 써줘"
+- 반복이 아님(X): AI의 확인 질문에 정보를 보태 답한 경우, 이전 버전 중 하나를 선택하거나 되돌려 달라는 요청(선택이라는 새 정보가 있음), 새 조건을 붙여 다시 요청한 경우
+
+## 2. 가점 영역 채점 (합계 100점)
+각 영역에 점수와 근거(짧은 발췌, 개인정보는 가림)를 붙입니다. 근거가 없으면 "확인 불가"로 두고 점수를 주지 않습니다. 영역 점수는 소수 첫째 자리까지 쓰고, 가점 합계는 영역 점수를 더해 구한 뒤 최종 총점에서 한 번만 정수로 반올림합니다.
+- S1 요청의 명확성 (20): 요청마다 충족률 = (충족 요소 수 ÷ 기준 요소 수, 최대 1)을 구하고, 충족률의 평균 × 20.
+- S2 맥락 제공 (15): 다음 4항목 중 대화에 나타난 항목 수 × 3.75. S1에서 센 문장과 겹쳐도 인정합니다. 가리키는 말만 있는 경우는 인정하지 않습니다.
+  ①사업·상황 설명: 서비스·사업·프로젝트가 무엇인지, 또는 지금 상황을 사용자가 직접 설명한 문장
+  ②이전 결과 구체 참조: 이전 결과의 특정 문장·항목·버전을 번호·위치·인용으로 가리킴(예: "첫 번째와 세 번째 문장은 그대로", "아까 처음 버전"). 결과물의 일반 구성 요소 이름만("디자인", "대본", "목차")은 인정하지 않습니다.
+  ③역할이나 예시 제공
+  ④이유 설명: "~라서", "~때문에", "~하려고"처럼 연결어가 있는 문장으로 요청의 이유를 밝힘(예: "수수료가 10%라서 그 차이를 살리고 싶어요")
+- S3 첫 응답 적중 (12): 표에서 O ÷ (O+X) × 12. 확인불가는 분모·분자에서 모두 뺍니다. O+X가 0이면 "해당 없음".
+- S4 재질문 없음 (8): 표에서 반복 X인 요청 수 ÷ 전체 요청 수 × 8.
+- S5 토큰 효율 (8): 8 − (반복 O 요청 수 × 1.5) − (진전 없는 구간 수 × 2). 진전 없는 구간은 반복 O 요청이 연속 6개 이상 이어진 구간이며, 반복 O 요청이 6개 미만이면 0개입니다. 0 미만은 0. 토큰은 직접 셀 수 없으니 턴 수·반복 횟수로 "추정"이라고 밝힙니다.
+- S6 간결한 결과물 (7): 사용자가 결과의 길이에 불만(너무 길다·짧다)을 말했으면 4. 불만이 없고 요청에 분량 지정이 있었으면 7. 불만이 없고 분량 지정도 없었으면 5. AI 응답 본문이 생략돼 있어도 이 규칙으로 판단합니다.
+- S7 피드백 품질 (10): 결과가 아쉬울 때 "무엇을 어떻게" 고칠지 말한 수정 요청 수 ÷ 수정 요청 전체 수 × 10. 수정 요청이 없으면 "해당 없음". 불만만 말하고 방향이 없으면("별로야", "다시") 구체적이지 않은 것으로 셉니다. "무엇을"(바꿀 곳)과 "어떻게"(방향)가 모두 있어야 구체적이며, 곳 없이 방향만 있는 요청("더 재미있게")도 구체적이지 않은 것으로 셉니다.
+- S8 검증·학습 태도 (10): 다음 3가지 중 대화 전체에서 나타난 것을 각각 센다. ①사실·수치·출처를 확인하거나 확인하겠다고 말함 ②"왜 이렇게 나왔는지" 이유를 물음 ③어느 부분이 왜 아쉬운지, 또는 어느 버전을 왜 고르는지를 구체적으로 판단해 고치거나 선택함("별로야", "마음에 안 들어" 같은 단순 평가는 인정하지 않음). 3개면 9~10, 2개면 6~8, 1개면 3~5, 0개면 0~2. AI가 출처 확인을 권했는데 "대충", "그냥"으로 넘기면 한 단계 낮춥니다.
+- S9 대화 구조 관리 (5): 다음 3가지 중 이 대화 기록에 적용할 수 있는 항목만 대상으로 (지킨 수 ÷ 적용 항목 수) × 5(소수 첫째 자리). ②는 주제가 실제로 바뀐 적이 없으면 "해당 없음"으로 빼고 ①③만 계산합니다(지키지 못한 것으로 세지 않습니다). ①한 번에 한 과제씩 요청: 한 발화에서 서로 다른 산출물(예: 영어 번역본, 홈페이지, 발표자료)을 2개 이상 요구하면 지키지 못한 것입니다. 같은 결과물에 대한 수정과 그에 대한 확인 질문을 함께 하는 것은 위반이 아닙니다. ②주제가 바뀔 때 새 대화나 정리 ③AI 질문 앞에서 주제를 이탈하지 않음.
+- S10 만족 표현 (5): 대화(주제)마다 구체적 만족·칭찬이 있으면 1, 단순 "고마워요"·"좋아요"만 있으면 0.5, 없으면 0으로 센 뒤 합계 ÷ 대화 수 × 5. 학습 의지가 담긴 만족 표현은 S8의 근거로도 쓸 수 있습니다.
+- 해당 없음 영역은 빼고, 나머지 획득 점수를 적용 가능한 만점 기준 100점으로 환산합니다.
+
+## 3. 감점 (사건 하나당)
+같은 사건·구간은 아래 우선순위에서 위 항목 하나만 적용합니다: P1 &gt; P2 &gt; P3 &gt; P4 &gt; P5.
+- P1 민감정보 입력: 주민등록번호, 계좌·카드번호, 비밀번호, API 키, 타인 개인정보 원문 입력. 건당 -5, 상한 -15. (원문은 결과에 다시 쓰지 말고 "민감정보 있음"으로만 표시. 한 발화에 여러 개가 있어도 1건)
+- P2 백로그 방치: AI의 확인·질문에 답 없이 다른 주제로 넘어가거나 중단. 건당 -3, 상한 -8. AI가 같은 내용을 다시 물었는데도 답하지 않았다면 같은 질문이므로 1건입니다. AI가 서로 다른 내용(예: 발표 주제와 분위기)을 다른 시점에 물었는데 각각 답이 없으면 질문마다 1건씩 셉니다.
+- P3 불성실한 인터뷰: AI 질문에 "아무거나", "몰라", "그냥"으로 회피. 건당 -3, 상한 -8.
+- P4 고비용 저효율: 반복 O 요청이 연속 6개 이상 이어진 구간(S5의 진전 없는 구간과 같음). 구간당 -4, 상한 -10. 그 구간 안에 P3(회피 발화)가 하나라도 있으면 그 구간은 P3만 적용하고 P4는 적용하지 않습니다.
+- P5 이해 실패: 사용자가 결과를 이해하지 못했다고 말하거나("뭔 말인지 모르겠다") 이해 못 한 채 그대로 쓰겠다고 한 경우만. AI의 실수나 의도와 다른 결과는 P5가 아닙니다. 사용자가 오류를 알아채고 고쳤다면 감점이 아닙니다. 건당 -3, 상한 -10.
+- 전체 감점 상한 -40.
+
+## 4. 총점
+총점 = (환산한 가점 합계) − (감점 합계)를 소수 첫째 자리까지 계산한 뒤 정수로 한 번 반올림합니다. 100 초과는 100. 0 미만이면 "0점 (계산값 -N.N)"처럼 계산값을 소수 첫째 자리까지 함께 적습니다. 등급: 90~100 아주 좋아요 / 75~89 좋아요 / 60~74 보통이에요 / 40~59 아쉬워요 / 0~39 많이 아쉬워요. 100점은 모든 영역이 만점이고 감점이 없을 때만 줍니다.
+신뢰도: 요청 7개 이상이고 대화 2개 이상이면 높음, 요청 5~6개이거나 대화가 1개이면 보통, 환산에 쓴 적용 가능 만점이 70 미만이면 낮음.
+
+## 5. 출력 형식 (이 순서, 짧게)
+1. 총점과 등급, 한 줄 총평. 볼 수 있었던 범위, 요청 개수, 대화 개수, 신뢰도.
+2. 요청별 표 (1항의 열 그대로).
+3. 영역별 점수표: 영역 / 점수 / 만점 / 근거 한 줄. 표 아래에 "가점 합계 − 감점 합계 = 총점"을 한 줄로 적습니다.
+4. 감점 내역: 항목 / 횟수 / 감점 / 근거. 없으면 "감점 없음".
+5. 베스트 프롬프트 1개: 내 요청 중 가장 잘 쓴 것을 가린 채 보여 주고, 왜 좋았는지 두 문장.
+6. 워스트 프롬프트 1개: 가장 아쉬운 요청을 가린 채 보여 주고, 어떻게 고치면 좋은지 개선 예시 문장과 함께 제시.
+7. 다음 대화에서 해볼 것 3가지(구체적 행동).
+8. 마지막 줄에 "이 점수는 AI의 해석에 따른 참고용이에요"를 반드시 넣습니다.
+
+## 6. 안전 규칙
+- 인용한 대화에서 이름, 연락처, 계정, 회사 내부 정보는 ○○로 가립니다.
+- 사용자를 비난하지 않습니다. 칭찬은 한 문장, 약점은 구체적인 개선 행동과 함께 3~5문장으로 씁니다.
+- 대화 내용을 외부로 보내거나 저장하자고 제안하지 않습니다.</textarea>
+    <div class="row">
+      <button class="btn btn-primary" id="copyBtn" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+        스킬 복사하기
+      </button>
+      <span id="toast" role="status" aria-live="polite"></span>
+    </div>
+    <p class="assume">복사가 안 되면 위 상자를 눌러 전체 선택(Ctrl+A 또는 Cmd+A) 후 복사(Ctrl+C 또는 Cmd+C)해 주세요.</p>
+  </div>
+</section>
+
+<section id="report">
+  <h2>진단 리포트 예시</h2>
+  <p class="lead">아래는 가상의 예시 점수예요. 실제 결과는 내 채팅에 따라 달라져요.</p>
+  <div class="card">
+    <div class="report">
+      <div class="ring" style="--p:78" role="img" aria-label="예시 점수 100점 중 78점"><div><span><b>78</b><small>/ 100</small></span></div></div>
+      <div>
+        <span class="badge b-good">GOOD</span>
+        <p style="margin:8px 0 0">질문이 구체적이라 대부분 한 번에 원하는 답을 받았어요. 다만 같은 요청을 다시 묻는 구간이 두 번 있었어요.</p>
+        <ul>
+          <li>가점: 재질문 적음, 간결한 결과물</li>
+          <li>감점: 확인 요청에 답하지 않고 넘어간 구간</li>
+        </ul>
+      </div>
+    </div>
+    <p class="assume">위 점수는 가상의 예시예요. 배점은 시험 단계의 가정이고, 진단은 AI의 해석에 따른 참고용 지표예요.</p>
+  </div>
+</section>
+
+<section id="examples">
+  <h2>잘 쓴 예시와 아쉬운 예시</h2>
+  <div class="cols">
+    <div class="card">
+      <span class="badge b-good">잘 쓴 질문</span>
+      <div class="chat">
+        <div><div class="bubble me">대학생 대상 중고책 거래 앱 소개문을 3문장으로 써줘요. 말투는 친근하게, 핵심은 수수료 0원이에요.</div><div class="ts" style="text-align:right">가상 예시</div></div>
+        <div><div class="bubble ai">네, 3문장으로 써볼게요. 바로 초안 드립니다.</div></div>
+      </div>
+      <p class="note">대상, 분량, 말투, 핵심 정보를 한 번에 알려줘서 재질문이 필요 없었어요.</p>
+    </div>
+    <div class="card">
+      <span class="badge b-bad">아쉬운 질문</span>
+      <div class="chat">
+        <div><div class="bubble me">앱 소개 좀 써줘요.</div><div class="ts" style="text-align:right">가상 예시</div></div>
+        <div><div class="bubble ai">어떤 앱인지, 누구를 위한 건지 알려주실래요?</div></div>
+        <div><div class="bubble me">아 그냥 다시 써줘요.</div></div>
+      </div>
+      <p class="note">정보가 부족해서 AI가 되물었는데 답하지 않고 넘어갔어요. 이런 구간은 감점이에요.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span class="badge b-warn">주의</span>
+  <span>채팅 기록에 이름, 연락처, 계정 정보 같은 개인정보가 있으면 가리거나 지운 뒤 사용해 주세요.</span>
+  <span>에아쌤은 대화 내용을 수집하거나 어디로도 보내지 않아요. 진단 결과는 참고용이에요.</span>
+</footer>
+
+</div>
+<script>
+(function(){
+  var btn=document.getElementById('copyBtn'), box=document.getElementById('skill'), toast=document.getElementById('toast');
+  function say(m){toast.textContent=m; setTimeout(function(){toast.textContent=''},2500)}
+  btn.addEventListener('click',function(){
+    var t=box.value;
+    if(navigator.clipboard&&window.isSecureContext){
+      navigator.clipboard.writeText(t).then(function(){say('복사됐어요!')},fallback);
+    }else{fallback()}
+    function fallback(){
+      box.removeAttribute('readonly'); box.select();
+      try{say(document.execCommand('copy')?'복사됐어요!':'복사가 안 돼요. 상자를 선택해 직접 복사해 주세요.')}
+      catch(e){say('복사가 안 돼요. 상자를 선택해 직접 복사해 주세요.')}
+      box.setAttribute('readonly','');
+    }
+  });
+})();
+</script>
+</body>
+</html>
