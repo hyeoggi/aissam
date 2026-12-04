@@ -4,14 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>에아쌤 AIssam</title>
+<meta name="color-scheme" content="light">
 <style>
 @font-face{font-family:'Pretendard';src:url('fonts/PretendardVariable.woff2') format('woff2-variations');font-weight:45 920;font-style:normal;font-display:swap}
 :root{
-  --bg:#15161D; --surface:#1F212B; --elev:#2A2D3A; --border:#34374A;
-  --text:#F3F4F8; --muted:#9397AB;
-  --primary:#7C6CF6; --punch:#FF8669;
-  --good:#4ADE80; --warn:#FBBF24; --bad:#FB7185;
-  --good-bg:#17301F; --warn-bg:#3A2E10; --bad-bg:#3A1A22;
+  --bg:#F6F7FB; --surface:#FFFFFF; --elev:#E9EBF3; --border:#D8DBE8;
+  --text:#1B1D2A; --muted:#566074;
+  --primary:#5B4BE0; --on-primary:#FFFFFF; --punch:#C2410C;
+  --good:#15803D; --warn:#92400E; --bad:#BE123C;
+  --good-bg:#DCF5E4; --warn-bg:#FDF0CC; --bad-bg:#FDE3E8;
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);
@@ -27,7 +28,7 @@ h2{font-size:32px;font-weight:800}
 .b-good{background:var(--good-bg);color:var(--good)}
 .b-warn{background:var(--warn-bg);color:var(--warn)}
 .b-bad{background:var(--bad-bg);color:var(--bad)}
-.b-prim{background:#26224d;color:#b9b0ff}
+.b-prim{background:#E8E5FD;color:#4636C4}
 
 /* header */
 header{display:flex;flex-direction:column;gap:16px;padding-top:8px}
@@ -40,20 +41,20 @@ header p{font-size:20px;margin:0;color:var(--muted)}
   transition:transform .15s cubic-bezier(.34,1.56,.64,1);display:inline-flex;align-items:center;gap:8px}
 .btn:hover{transform:translateY(-2px) scale(1.02)}
 .btn:focus-visible{outline:2px solid var(--text);outline-offset:3px}
-.btn-primary{background:var(--primary);color:#14122b}
+.btn-primary{background:var(--primary);color:var(--on-primary)}
 .btn-second{background:transparent;color:var(--punch);border:1.5px solid var(--punch)}
 .btn svg{width:18px;height:18px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
 
 /* steps */
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;list-style:none;margin:0;padding:0}
 .step{background:var(--surface);border:1px solid var(--border);border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:8px}
-.step .n{width:36px;height:36px;border-radius:50%;background:var(--primary);color:#14122b;display:grid;place-items:center;font-family:'Pretendard',system-ui,-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-weight:800}
+.step .n{width:36px;height:36px;border-radius:50%;background:var(--primary);color:var(--on-primary);display:grid;place-items:center;font-family:'Pretendard',system-ui,-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-weight:800}
 .step h3{font-size:20px}
 .step p{margin:0;color:var(--muted);font-size:14px}
 
 /* copy card */
 .card{background:var(--surface);border:1px solid var(--border);border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:16px}
-.skillbox{width:100%;min-height:260px;background:var(--bg);color:var(--muted);border:1.5px solid var(--border);border-radius:14px;
+.skillbox{width:100%;min-height:260px;background:var(--bg);color:var(--text);border:1.5px solid var(--border);border-radius:14px;
   padding:12px 16px;font:13px/1.6 ui-monospace,Menlo,monospace;resize:vertical}
 .skillbox:focus{outline:none;border-color:var(--primary)}
 .row{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
@@ -79,7 +80,7 @@ header p{font-size:20px;margin:0;color:var(--muted)}
 .cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .chat{display:flex;flex-direction:column;gap:12px}
 .bubble{max-width:88%;padding:12px 16px;border-radius:18px;font-size:14px}
-.me{align-self:flex-end;background:var(--primary);color:#14122b;border-bottom-right-radius:4px}
+.me{align-self:flex-end;background:var(--primary);color:var(--on-primary);border-bottom-right-radius:4px}
 .ai{align-self:flex-start;background:var(--elev);border-bottom-left-radius:4px}
 .ts{font-size:12px;color:var(--muted);margin-top:4px}
 .note{font-size:13px;color:var(--muted);border-top:1px solid var(--border);padding-top:12px;margin:0}
@@ -115,7 +116,7 @@ footer{border-top:1px solid var(--border);padding-top:24px;color:var(--muted);fo
   <p class="lead">진단 방법을 프롬프트(AI에게 전달하는 지시문) 하나로 만들었어요. 복사해서 붙여넣기만 하면 되도록 <b>단순하게</b> 만들기 위해서예요. 설치도 가입도 필요 없어요.</p>
   <ol class="steps">
     <li class="step"><div class="n">1</div><h3>복사하기</h3><p>아래 "스킬 복사하기" 버튼을 눌러요. 스킬은 AI에게 전달할 진단 지시문이에요.</p></li>
-    <li class="step"><div class="n">2</div><h3>붙여넣기</h3><p>평소 쓰던 AI 채팅창(예: Claude, ChatGPT)에 붙여넣고 보내요.</p></li>
+    <li class="step"><div class="n">2</div><h3>붙여넣기</h3><p>이어 하던 채팅창(예: Claude, ChatGPT)에 붙여넣고 보내 주세요. 그 대화를 바탕으로 진단해요.</p></li>
     <li class="step"><div class="n">3</div><h3>결과 보기</h3><p>AI가 맨 위에 <b>한눈 요약</b>(총점, 핵심 문제 1개, 핵심 해결책 1개, 오늘 해볼 한 문장)을 먼저 보여 주고, 이어서 습관 지도 표, 고쳐 쓴 프롬프트, 다음에 해볼 것을 표로 알려줘요.</p></li>
   </ol>
   <div class="notice">
